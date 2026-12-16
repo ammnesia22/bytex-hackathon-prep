@@ -6,8 +6,8 @@ checked before the document is validated and backtested in Bytex itself
 (which is still a required step before any upstream PR).
 
 Rules mirrored from the document:
-  entry : close > EMA50 and RSI14 crosses up through 45
-  exit  : close < EMA50, or a 2.5 x ATR14 trailing stop
+  entry : close > ema_trend and RSI14 crosses up through 50
+  exit  : close < ema_trend, or a 3.0 x ATR14 trailing stop
   sizing: risk 0.5% of equity per trade, position capped at 25% of equity
 Signals are evaluated on a bar close and filled at the next bar open
 (no lookahead). Fees are 0.10% per side and slippage is 0.05% per side.
@@ -40,7 +40,7 @@ FEE_RATE = 0.001
 SLIPPAGE = 0.0005
 RISK_PERCENT = 0.5
 MAX_POSITION_PERCENT = 25.0
-ATR_MULTIPLE = 2.5
+ATR_MULTIPLE = 3.0
 
 
 def to_ms(date: str) -> int:
@@ -144,7 +144,7 @@ def iso(ms):
 def run():
     bars = fetch_klines()
     closes = [b["c"] for b in bars]
-    ema50 = ema_series(closes, 50)
+    ema_trend = ema_series(closes, 100)
     rsi14 = rsi_series(closes, 14)
     atr14 = atr_series(bars, 14)
     trade_start_ms = to_ms(TRADE_START)
@@ -215,15 +215,15 @@ def run():
         if qty > 0:
             exposure_bars += 1
             peak_close = max(peak_close, bar["c"])
-            if ema50[i] is not None and bar["c"] < ema50[i]:
+            if ema_trend[i] is not None and bar["c"] < ema_trend[i]:
                 pending_exit = True
         elif (
-            ema50[i] is not None
+            ema_trend[i] is not None
             and rsi14[i] is not None
             and rsi14[i - 1] is not None
             and atr14[i]
-            and bar["c"] > ema50[i]
-            and rsi14[i - 1] <= 45 < rsi14[i]
+            and bar["c"] > ema_trend[i]
+            and rsi14[i - 1] <= 50 < rsi14[i]
         ):
             pending_entry_atr = atr14[i]
 
