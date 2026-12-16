@@ -1,0 +1,30 @@
+name: Validate strategy in Bytex engine
+
+"on":
+  workflow_dispatch:
+  push:
+    paths:
+      - "strategy/**"
+      - ".github/workflows/validate-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Clone fork branch with the strategy
+        run: git clone --depth 1 --branch community/trend-pullback-resumption https://github.com/ammnesia22/bytex.git fork
+      - name: Show SDK version
+        run: dotnet --version
+      - name: Validate strategy document in the engine
+        working-directory: fork
+        run: dotnet run --project src/Bytex.Cli -- documents validate --document examples/community/trend-pullback-resumption/trend-pullback-resumption.json
+      - name: Run bundled backtest example
+        working-directory: fork
+        run: dotnet run --project examples/Bytex.Examples -- backtest-ema-cross
