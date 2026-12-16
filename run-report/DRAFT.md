@@ -4,6 +4,7 @@ This draft mirrors the upstream `run-report.yml` issue template
 (https://github.com/BYTEX-TRADE/bytex/blob/main/.github/ISSUE_TEMPLATE/run-report.yml).
 Every bracketed field must be replaced with real output from actually
 running the engine on your own machine. Do not invent numbers.
+CI output is not a substitute for your own local run.
 
 ## Checklist (template requires all)
 
@@ -56,19 +57,19 @@ instead of a summary.
 
 ## What broke or confused you
 
-[YOUR WORDS after running. One documentation issue already spotted
-while preparing this draft, to confirm or drop: in
-`examples/community/README.md` the links to `../../docs/documents.md`
-and `../documents/backtest-document.json` returned 404 on 2026-12-16;
-the documents guide actually lives at `docs/concepts/documents.md`.]
+[YOUR WORDS after running. Only report problems you actually hit.
+Note: the links in `examples/community/README.md` to
+`../../docs/concepts/documents.md` and
+`../configs/backtest-document.json` were re-checked on 2026-12-16 and
+resolve correctly, so do not report them as broken.]
 
 ## Did you use an AI assistant?
 
-Yes. An AI assistant (Muse) helped research the hackathon rules, draft
-the strategy document, the independent Python backtest and this report
-template. The engine commands above still have to be run and verified
-by me personally, and any output pasted here is from my own run.
+Yes. An AI assistant (Muse) helped research the hackathon rules and
+draft the strategy document, backtest code and this report text. The
+commands above and every output pasted here were run by me on my own
+machine.
 
 ## Discord username
 
-[YOUR DISCORD USERNAME - required so prizes can be matched to you]
+[FILL IN - must match the Discord account used for prize matching]
