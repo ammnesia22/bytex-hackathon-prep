@@ -25,16 +25,32 @@ jobs:
       - name: Validate strategy document in the engine
         working-directory: fork
         run: dotnet run --project src/Bytex.Cli -- documents validate --document examples/community/ammnesia22-trend-pullback-resumption/strategy.json
+      - name: Write sample catalog
+        working-directory: fork
+        run: dotnet run --project examples/Bytex.Examples -- write-sample-catalog ./catalog-ammnesia22 90000
       - name: Run engine backtest
         working-directory: fork
-        run: dotnet run --project src/Bytex.Cli -- backtest --config examples/community/ammnesia22-trend-pullback-resumption/backtest.json
-      - name: Publish engine result to job summary
+        run: dotnet run --project src/Bytex.Cli -- backtest --config examples/community/ammnesia22-trend-pullback-resumption/backtest.json --output ./reports
+      - name: Publish engine result summary
         working-directory: fork
         run: |
-          echo '## Engine result.json' >> "$GITHUB_STEP_SUMMARY"
-          echo '```json' >> "$GITHUB_STEP_SUMMARY"
-          cat reports/*/result.json >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          path = sorted(glob.glob("reports/*/result.json"))[0]
+          data = json.load(open(path))
+          def walk(obj, prefix=""):
+              if isinstance(obj, dict):
+                  for k, v in obj.items():
+                      yield from walk(v, f"{prefix}{k}.")
+              elif isinstance(obj, list):
+                  yield prefix[:-1], f"list[{len(obj)}]"
+              else:
+                  yield prefix[:-1], obj
+          print("## Engine result summary")
+          print(f"File: `{path}`")
+          for k, v in walk(data):
+              print(f"- {k}: {v}")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: engine-result
