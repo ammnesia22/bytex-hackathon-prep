@@ -1,0 +1,37 @@
+name: Backtest
+
+"on":
+  workflow_dispatch:
+  push:
+    paths:
+      - "backtest/**"
+      - "indicator/**"
+      - "tests/**"
+      - "strategy/**"
+      - ".github/workflows/backtest.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate strategy JSON
+        run: python -m json.tool strategy/trend-pullback-resumption.json > /dev/null
+      - name: Run indicator tests
+        run: python -m unittest discover -s tests -v
+      - name: Run public-data backtest
+        run: python backtest/backtest.py
+      - name: Publish report to job summary
+        run: cat backtest/results.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backtest-results
+          path: |
+            backtest/results.json
+            backtest/results.md
