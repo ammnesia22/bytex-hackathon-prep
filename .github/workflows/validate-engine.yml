@@ -24,7 +24,21 @@ jobs:
         run: dotnet --version
       - name: Validate strategy document in the engine
         working-directory: fork
-        run: dotnet run --project src/Bytex.Cli -- documents validate --document examples/community/trend-pullback-resumption/trend-pullback-resumption.json
+        run: dotnet run --project src/Bytex.Cli -- documents validate --document examples/community/ammnesia22-trend-pullback-resumption/strategy.json
+      - name: Run engine backtest
+        working-directory: fork
+        run: dotnet run --project src/Bytex.Cli -- backtest --config examples/community/ammnesia22-trend-pullback-resumption/backtest.json
+      - name: Publish engine result to job summary
+        working-directory: fork
+        run: |
+          echo '## Engine result.json' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat reports/*/result.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-result
+          path: fork/reports/*/result.json
       - name: Run bundled backtest example
         working-directory: fork
         run: dotnet run --project examples/Bytex.Examples -- backtest-ema-cross
