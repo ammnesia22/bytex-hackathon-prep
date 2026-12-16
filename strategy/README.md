@@ -8,10 +8,10 @@ buying the first dip or chasing a fresh breakout.
 
 ## Rules
 
-- **Trend filter:** close above EMA50.
-- **Entry:** RSI14 crosses up through 45 while the trend filter holds
+- **Trend filter:** close above EMA100.
+- **Entry:** RSI14 crosses up through 50 while the trend filter holds
   (momentum reclaiming after a pullback), filled at market.
-- **Exit:** close below EMA50 (trend break), or a 2.5 x ATR14 trailing stop.
+- **Exit:** close below EMA100 (trend break), or a 3.0 x ATR14 trailing stop.
 - **Sizing:** risk 0.5% of equity per trade, position capped at 25% of
   equity, no leverage, no shorting.
 - **Instrument in the document:** BTCUSDT on Binance, 4h bars.
@@ -32,7 +32,7 @@ signals on bar close filled at next bar open) lives in
 [`../backtest/`](../backtest/) of the staging repository, together with
 a disclosed parameter sweep. That is not a Bytex engine result:
 validating this document and backtesting it in Bytex itself
-(`dotnet run --project examples/Bytex.Examples -- validate <file>` and
+(`dotnet run --project src/Bytex.Cli -- documents validate --document <file>` and
 the document backtest path) is still required, and the engine numbers
 must be reported in the upstream PR.
 
