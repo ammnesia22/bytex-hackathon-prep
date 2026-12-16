@@ -27,17 +27,22 @@ awarded in acceptance order, so earlier accepted work fills slots first.
 
 - `strategy/trend-pullback-resumption.json` - original long-only 4h
   strategy document (EMA100 trend filter, RSI14 reclaim of 50,
-  3.0 x ATR14 trailing stop, 0.5% risk per trade). Also staged on the
-  fork branch
+  3.0 x ATR14 trailing stop, 0.5% risk per trade). The same document
+  is staged on the fork branch
   [`community/trend-pullback-resumption`](https://github.com/ammnesia22/bytex/tree/community/trend-pullback-resumption/examples/community/ammnesia22-trend-pullback-resumption)
-  under `examples/community/ammnesia22-trend-pullback-resumption/`,
-  ready to open as an upstream PR once the engine backtest
-  `result.json` is generated and added unedited.
-- `backtest/` - independent Python sanity backtest on public Binance
-  BTCUSDT 4h data plus a disclosed parameter sweep.
-  Result: +7.66% vs +4.67% buy and hold, 86 trades, profit factor
-  1.442, max drawdown 6.41% (see `backtest/RESULTS.md`).
-  This is not a Bytex engine result.
+  under `examples/community/ammnesia22-trend-pullback-resumption/`
+  with `README.md`, `strategy.json`, `backtest.json` and the unedited
+  engine `result.json`, ready to open as an upstream PR.
+- Engine backtest on public Binance BTCUSDT 4h bars
+  (2023-11-01 to 2026-12-15 UTC, 6,841 bars, 10,000 USDT start):
+  ending balance 12558.27 USDT (+25.58%), 75 trades, win rate 34.67%,
+  profit factor 2.143, max drawdown 5.36%, Sharpe 1.109.
+  The document also passes `documents validate` in the engine.
+- `backtest/` - independent Python sanity backtest on the same public
+  data plus a disclosed parameter sweep: +7.66% vs +4.67% buy and
+  hold, 86 trades, profit factor 1.442, max drawdown 6.41%
+  (see `backtest/RESULTS.md`). Sizing and fill details differ from
+  the engine, so the numbers are not expected to match.
 - `indicator/williams_r.py` + `tests/` - Williams %R prototype with
   hand-computed tests. Staging only: the indicator track needs a C#
   implementation upstream claimed on its indicator issue first, and
@@ -49,8 +54,8 @@ awarded in acceptance order, so earlier accepted work fills slots first.
   description) with placeholders for the upstream links and Discord
   username.
 - `.github/workflows/` - CI that runs the indicator tests, the
-  public-data backtest and sweep, and validates the strategy document
-  in the Bytex engine from the fork branch.
+  public-data backtest and sweep, and validates plus backtests the
+  strategy document in the Bytex engine from the fork branch.
 
 ## Checklist: requirements vs. prepared work
 
@@ -58,11 +63,12 @@ awarded in acceptance order, so earlier accepted work fills slots first.
 - [x] Starred BYTEX-TRADE/bytex from the ammnesia22 account
 - [x] Forked BYTEX-TRADE/bytex to ammnesia22/bytex
 - [x] Original community strategy document + README on a fork branch
+- [x] Validated the document in the Bytex engine
+- [x] Backtested in the engine on public data and added the unedited
+      `result.json` to the fork folder
 - [x] Independent backtest on public data with fees/slippage, disclosed
 - [x] Indicator prototype with tests (staging only, see above)
 - [x] Apache-2.0 license, matching the upstream repository
-- [ ] Validate and backtest the document in the Bytex engine and add
-      the unedited `result.json` to the fork folder
 - [ ] Clone the fork locally, build, run `backtest-ema-cross` and the
       live venue checks, and paste the real output into the run report
 - [ ] Open the upstream PR and run-report issue (needs owner approval)
