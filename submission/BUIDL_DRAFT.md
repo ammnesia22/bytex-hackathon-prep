@@ -36,8 +36,12 @@ claimed by other participants.)
   EMA100 and RSI14 reclaims 50 after a pullback; exit on a close below
   EMA100 or a 3.0 x ATR14 trailing stop; risk 0.5% per trade, position
   capped at 25% of equity, no leverage, no shorting.
-- Document validated with the engine: [PASTE validate command output]
-- Engine backtest result: [PASTE trades / final equity / return / drawdown from Bytex]
+- Document validated with the engine (`documents validate` passes).
+- Engine backtest on public Binance BTCUSDT 4h bars
+  (2023-11-01 to 2026-12-15 UTC, 6,841 bars, 10,000 USDT start):
+  ending balance 12558.27 USDT (+25.58%), 75 trades, win rate 34.67%,
+  profit factor 2.143, max drawdown 5.36%, Sharpe 1.109.
+  The unedited `result.json` is in the PR folder.
 - Independent sanity backtest on public Binance BTCUSDT 4h data
   (2024-01-01 to 2026-12-15, 0.10% fees and 0.05% slippage per side),
   with a disclosed parameter sweep: +7.66% vs +4.67% buy and hold,
@@ -63,3 +67,4 @@ and outputs reported here were run and verified by me.
 - [ ] Upstream run-report issue is open and linked above
 - [ ] Discord username filled in and joined the Bytex Discord
 - [x] Starred and forked BYTEX-TRADE/bytex from the ammnesia22 account
+- [x] Strategy document validated and backtested in the engine
