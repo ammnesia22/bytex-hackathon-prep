@@ -27,11 +27,18 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run public-data backtest
         run: python backtest/backtest.py
+      - name: Run parameter sweep
+        working-directory: backtest
+        run: python sweep.py | tee sweep.md
       - name: Publish report to job summary
-        run: cat backtest/results.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          cat backtest/results.md >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat backtest/sweep.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: backtest-results
           path: |
             backtest/results.json
             backtest/results.md
+            backtest/sweep.md
