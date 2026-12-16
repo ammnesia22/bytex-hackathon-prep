@@ -6,8 +6,8 @@ checked before the document is validated and backtested in Bytex itself
 (which is still a required step before any upstream PR).
 
 Rules mirrored from the document:
-  entry : close > ema_trend and RSI14 crosses up through 50
-  exit  : close < ema_trend, or a 3.0 x ATR14 trailing stop
+  entry : close > EMA100 and RSI14 crosses up through 50
+  exit  : close < EMA100, or a 3.0 x ATR14 trailing stop
   sizing: risk 0.5% of equity per trade, position capped at 25% of equity
 Signals are evaluated on a bar close and filled at the next bar open
 (no lookahead). Fees are 0.10% per side and slippage is 0.05% per side.
@@ -307,7 +307,7 @@ def run():
         "| Max drawdown | %.2f%% |" % result["max_drawdown_percent"],
         "| Sharpe (annualized) | %.3f |" % sharpe,
         "| Exposure | %.2f%% of bars |" % result["exposure_percent"],
-        "| Fees / slippage | 0.10%% / 0.05%% per side |",
+        "| Fees / slippage | 0.10% / 0.05% per side |",
         "",
         "## Trades",
         "",
