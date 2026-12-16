@@ -33,8 +33,8 @@ claimed by other participants.)
 
 - Pull request: [PASTE upstream PR URL - examples/community/trend-pullback-resumption/]
 - Long-only BTCUSDT 4h strategy document: enter when price is above
-  EMA50 and RSI14 reclaims 45 after a pullback; exit on a close below
-  EMA50 or a 2.5 x ATR14 trailing stop; risk 0.5% per trade, position
+  EMA100 and RSI14 reclaims 50 after a pullback; exit on a close below
+  EMA100 or a 3.0 x ATR14 trailing stop; risk 0.5% per trade, position
   capped at 25% of equity, no leverage, no shorting.
 - Document validated with the engine: [PASTE validate command output]
 - Engine backtest result: [PASTE trades / final equity / return / drawdown from Bytex]
