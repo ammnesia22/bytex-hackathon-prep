@@ -29,9 +29,10 @@ awarded in acceptance order, so earlier accepted work fills slots first.
   strategy document (EMA100 trend filter, RSI14 reclaim of 50,
   3.0 x ATR14 trailing stop, 0.5% risk per trade). Also staged on the
   fork branch
-  [`community/trend-pullback-resumption`](https://github.com/ammnesia22/bytex/tree/community/trend-pullback-resumption/examples/community/trend-pullback-resumption)
-  under `examples/community/trend-pullback-resumption/`, ready to open
-  as an upstream PR.
+  [`community/trend-pullback-resumption`](https://github.com/ammnesia22/bytex/tree/community/trend-pullback-resumption/examples/community/ammnesia22-trend-pullback-resumption)
+  under `examples/community/ammnesia22-trend-pullback-resumption/`,
+  ready to open as an upstream PR once the engine backtest
+  `result.json` is generated and added unedited.
 - `backtest/` - independent Python sanity backtest on public Binance
   BTCUSDT 4h data plus a disclosed parameter sweep.
   Result: +7.66% vs +4.67% buy and hold, 86 trades, profit factor
@@ -60,25 +61,21 @@ awarded in acceptance order, so earlier accepted work fills slots first.
 - [x] Independent backtest on public data with fees/slippage, disclosed
 - [x] Indicator prototype with tests (staging only, see above)
 - [x] Apache-2.0 license, matching the upstream repository
-- [ ] Validate and backtest the document in the Bytex engine and paste
-      the real output into the strategy README / PR description
+- [ ] Validate and backtest the document in the Bytex engine and add
+      the unedited `result.json` to the fork folder
 - [ ] Clone the fork locally, build, run `backtest-ema-cross` and the
-      live venue check, and fill in `run-report/DRAFT.md` with the
-      real OS, .NET version and outputs
-- [ ] Open the upstream strategy PR (needs owner approval)
-- [ ] Open the upstream run-report issue (needs owner approval)
-- [ ] Join the Bytex Discord and fill in the Discord username
-- [ ] Register on DoraHacks, create the BUIDL from
-      `submission/BUIDL_DRAFT.md`, link the PR and issue, submit
-      before the deadline (needs owner approval)
+      live venue checks, and paste the real output into the run report
+- [ ] Open the upstream PR and run-report issue (needs owner approval)
+- [ ] Create the DoraHacks BUIDL with the PR/issue links and Discord
+      username (needs owner approval; not submitted yet)
 
 ## AI disclosure
 
 An AI assistant (Muse) helped research the rules and draft the
-strategy document, backtest code, indicator prototype and report
-texts. Engine commands and outputs still have to be run and verified
-by the account owner before anything is submitted.
+strategy, backtest, indicator prototype and report texts. Engine
+commands and final outputs must be run and verified by the account
+owner before submission.
 
 ## License
 
-Apache-2.0, same as the upstream Bytex repository.
+Apache-2.0, matching the upstream repository. See `LICENSE`.
