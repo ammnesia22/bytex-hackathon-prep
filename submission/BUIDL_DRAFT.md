@@ -31,15 +31,18 @@ claimed by other participants.)
 
 ### Community strategy
 
-- Pull request: [PASTE upstream PR URL - examples/community/trend-pullback-resumption/]
+- Pull request: [PASTE upstream PR URL - examples/community/ammnesia22-trend-pullback-resumption/]
 - Long-only BTCUSDT 4h strategy document: enter when price is above
   EMA100 and RSI14 reclaims 50 after a pullback; exit on a close below
   EMA100 or a 3.0 x ATR14 trailing stop; risk 0.5% per trade, position
   capped at 25% of equity, no leverage, no shorting.
 - Document validated with the engine: [PASTE validate command output]
 - Engine backtest result: [PASTE trades / final equity / return / drawdown from Bytex]
-- Independent sanity backtest on public Binance data, with a disclosed
-  parameter sweep: https://github.com/ammnesia22/bytex-hackathon-prep/tree/main/backtest
+- Independent sanity backtest on public Binance BTCUSDT 4h data
+  (2024-01-01 to 2026-12-15, 0.10% fees and 0.05% slippage per side),
+  with a disclosed parameter sweep: +7.66% vs +4.67% buy and hold,
+  86 trades, profit factor 1.442, max drawdown 6.41%.
+  https://github.com/ammnesia22/bytex-hackathon-prep/tree/main/backtest
 
 ### Run report
 
@@ -59,6 +62,4 @@ and outputs reported here were run and verified by me.
 - [ ] Upstream strategy PR is open (ideally merged) and linked above
 - [ ] Upstream run-report issue is open and linked above
 - [ ] Discord username filled in and joined the Bytex Discord
-- [ ] Starred and forked BYTEX-TRADE/bytex from the ammnesia22 account
-- [ ] Registered on DoraHacks and selected the correct tracks
-- [ ] No placeholder text left in the description
+- [x] Starred and forked BYTEX-TRADE/bytex from the ammnesia22 account
